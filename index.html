@@ -1,0 +1,2939 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fiche de séance pédagogique - Atelier Arduino LED pour adolescents 11-15 ans">
+    <meta name="author" content="MODE 83 - Formation REMN">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="keywords" content="Arduino, LED, Atelier, Fiche de séance, Pédagogie, Adolescents, Électronique, Programmation, MODE 83">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="French">
+    <meta name="revisit-after" content="7 days">
+    <meta name="theme-color" content="#00979D">
+
+    
+    
+    <!-- Bootstrap 5.3.0 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link rel="icon" href="favicon.webp" type="image/x-icon">
+
+    <title>Fiche de séance - Atelier Arduino LED (11-15 ans) | MODE 83</title>
+    
+    <style>
+        /* ========================================
+           VARIABLES CSS
+        ======================================== */
+        :root {
+            --arduino-cyan: #00979D;
+            --arduino-dark: #005B5E;
+            --neon-cyan: #00F0FF;
+            --neon-pink: #FF006E;
+            --dark-bg: #0A1929;
+            --darker-bg: #050D15;
+            --card-bg: #0F1E32;
+            --accent-orange: #FF6B35;
+            --success-green: #06D6A0;
+            --warning-yellow: #FFD60A;
+            --text-light: #E8F4F8;
+        }
+
+        /* ========================================
+           STYLES D'IMPRESSION
+        ======================================== */
+        @media print {
+            body {
+                background: white !important;
+                color: #000 !important;
+            }
+
+            /* Force TOUS les textes en noir */
+            *,
+            body,
+            h1, h2, h3, h4, h5, h6,
+            p, span, li, strong, em, i, b,
+            div, section, article, aside,
+            td, th, label, a, ul, ol,
+            .section-title,
+            .section-content,
+            .info-card,
+            .info-card-title,
+            .info-card-text,
+            .tip-box,
+            .tip-header,
+            .tip-content,
+            .timeline-step,
+            .timeline-time,
+            .timeline-title,
+            .timeline-content,
+            .meta-item,
+            .objective-card,
+            .material-item {
+                color: #000 !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .session-sheet {
+                box-shadow: none !important;
+                border: 2px solid #000 !important;
+                page-break-after: avoid;
+            }
+
+            .section-box {
+                page-break-inside: avoid;
+                border: 1px solid #333 !important;
+                background: white !important;
+            }
+
+            .timeline-step {
+                border: 1px solid #333 !important;
+                background: #f5f5f5 !important;
+            }
+        }
+
+        /* ========================================
+           BARRE DE NAVIGATION RESPONSIVE
+        ======================================== */
+        .main-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10000;
+            background: linear-gradient(135deg, rgba(10, 25, 41, 0.95), rgba(13, 27, 42, 0.95));
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--arduino-cyan);
+            box-shadow: 0 4px 30px rgba(0, 151, 157, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .main-navbar.scrolled {
+            background: linear-gradient(135deg, rgba(10, 25, 41, 0.98), rgba(13, 27, 42, 0.98));
+            box-shadow: 0 4px 40px rgba(0, 151, 157, 0.5);
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            color: var(--neon-cyan);
+            transform: scale(1.05);
+        }
+
+        .navbar-brand i {
+            font-size: 2rem;
+            color: var(--arduino-cyan);
+            animation: rotate-icon 3s ease-in-out infinite;
+        }
+
+        @keyframes rotate-icon {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(360deg); }
+        }
+
+        .navbar-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar-menu li {
+            position: relative;
+        }
+
+        .navbar-menu a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-menu a:hover {
+            color: var(--neon-cyan);
+            background: rgba(0, 151, 157, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .navbar-menu a i {
+            font-size: 1.1rem;
+        }
+
+        .navbar-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        .navbar-menu a:hover::after {
+            width: 80%;
+        }
+
+        .navbar-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 10001;
+        }
+
+        .navbar-toggle span {
+            width: 30px;
+            height: 3px;
+            background: var(--neon-cyan);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .navbar-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .navbar-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .navbar-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        @media (max-width: 768px) {
+            .navbar-container {
+                padding: 0 1rem;
+            }
+
+            .navbar-toggle {
+                display: flex;
+            }
+
+            .navbar-menu {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: linear-gradient(135deg, rgba(10, 25, 41, 0.98), rgba(13, 27, 42, 0.98));
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+                transform: translateX(-100%);
+                opacity: 0;
+                transition: all 0.4s ease;
+                border-bottom: 2px solid var(--arduino-cyan);
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            }
+
+            .navbar-menu.active {
+                transform: translateX(0);
+                opacity: 1;
+            }
+
+            .navbar-menu li {
+                width: 100%;
+            }
+
+            .navbar-menu a {
+                width: 100%;
+                justify-content: center;
+                padding: 1rem;
+                font-size: 1.1rem;
+                border: 1px solid rgba(0, 151, 157, 0.2);
+                background: rgba(15, 30, 50, 0.5);
+            }
+
+            .navbar-menu a:hover {
+                background: rgba(0, 151, 157, 0.2);
+                border-color: var(--arduino-cyan);
+            }
+
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+
+            .navbar-brand i {
+                font-size: 1.5rem;
+            }
+        }
+
+        body {
+            padding-top: 70px;
+        }
+
+        @media print {
+            .main-navbar {
+                display: none !important;
+            }
+            
+            body {
+                padding-top: 0 !important;
+            }
+        }
+
+        /* ========================================
+           STYLES DE BASE
+        ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0A1929 0%, #0D1B2A 100%);
+            color: var(--text-light);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+        
+        /* Fond circuit board */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 151, 157, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 151, 157, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            opacity: 0.4;
+            animation: circuit-move 20s linear infinite;
+        }
+
+        @keyframes circuit-move {
+            0% { background-position: 0 0; }
+            100% { background-position: 40px 40px; }
+        }
+
+        /* ========================================
+           SCROLLBAR
+        ======================================== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--darker-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--arduino-cyan), var(--neon-pink));
+            border-radius: 10px;
+            box-shadow: 0 0 10px var(--arduino-cyan);
+        }
+
+        /* ========================================
+           HEADER
+        ======================================== */
+        .header-section {
+            background: linear-gradient(135deg, var(--arduino-cyan), var(--arduino-dark));
+            padding: 2.5rem 0;
+            border-bottom: 4px solid var(--neon-cyan);
+            box-shadow: 0 4px 30px rgba(0, 151, 157, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-section::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            top: -300px;
+            right: -300px;
+            animation: glow-pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-subtitle {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 500;
+        }
+
+        .header-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .meta-item i {
+            color: var(--warning-yellow);
+            font-size: 1.2rem;
+        }
+
+        .print-btn {
+            background: white;
+            color: var(--arduino-cyan);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(255, 255, 255, 0.4);
+            background: var(--warning-yellow);
+            color: var(--dark-bg);
+        }
+
+        /* ========================================
+           CONTENEUR PRINCIPAL
+        ======================================== */
+        .session-sheet {
+            max-width: 1400px;
+            margin: 3rem auto;
+            background: rgba(15, 30, 50, 0.95);
+            border-radius: 25px;
+            padding: 3rem;
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(0, 151, 157, 0.3);
+        }
+
+        /* ========================================
+           SECTIONS
+        ======================================== */
+        .section-box {
+            background: var(--card-bg);
+            border: 2px solid rgba(0, 151, 157, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .section-box:hover {
+            border-color: var(--arduino-cyan);
+            box-shadow: 0 8px 30px rgba(0, 151, 157, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(0, 151, 157, 0.3);
+        }
+
+        .section-title i {
+            font-size: 1.8rem;
+            color: var(--accent-orange);
+        }
+
+        /* ========================================
+           CARTES INFORMATIVES
+        ======================================== */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-card {
+            background: rgba(0, 151, 157, 0.1);
+            border: 2px solid rgba(0, 151, 157, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            border-color: var(--arduino-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 151, 157, 0.3);
+        }
+
+        .info-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .info-card-title {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--neon-cyan);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card-value {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--success-green);
+        }
+
+        .info-card-text {
+            color: #A8DADC;
+            font-size: 1.3rem;
+            margin-top: 0.5rem;
+        }
+
+        /* ========================================
+           OBJECTIFS
+        ======================================== */
+        .objectives-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .objectives-list li {
+            padding: 1rem 1rem 1rem 3.5rem;
+            margin-bottom: 0.8rem;
+            background: rgba(6, 214, 160, 0.1);
+            border-left: 4px solid var(--success-green);
+            border-radius: 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .objectives-list li:hover {
+            background: rgba(6, 214, 160, 0.15);
+            transform: translateX(5px);
+        }
+
+        .objectives-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            background: var(--success-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        /* ========================================
+           TIMELINE DE LA SÉANCE
+        ======================================== */
+        .timeline-container {
+            margin: 2rem 0;
+        }
+
+        .timeline-step {
+            background: rgba(0, 151, 157, 0.1);
+            border: 2px solid rgba(0, 151, 157, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-step:hover {
+            border-color: var(--arduino-cyan);
+            box-shadow: 0 8px 30px rgba(0, 151, 157, 0.2);
+        }
+
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            left: -2px;
+            top: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--arduino-cyan), var(--success-green));
+            border-radius: 3px 0 0 3px;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .timeline-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timeline-duration {
+            background: var(--accent-orange);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .timeline-content {
+            color: #B8E0E8;
+            font-size: 1.3rem;
+            line-height: 1.8;
+        }
+
+        .timeline-content ul {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+            font-size: 1.3rem;
+        }
+
+        .timeline-content ul li {
+            padding: 0.6rem 0 0.6rem 2rem;
+            position: relative;
+        }
+
+        .timeline-content ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0.5rem;
+            color: var(--success-green);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* ========================================
+           MATÉRIEL
+        ======================================== */
+        .material-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .material-item {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(0, 151, 157, 0.3);
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .material-item:hover {
+            border-color: var(--arduino-cyan);
+            background: rgba(0, 151, 157, 0.1);
+            transform: translateX(5px);
+        }
+
+        .material-icon {
+            font-size: 2.1rem;
+            color: var(--accent-orange);
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 107, 53, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .material-info {
+            flex: 1;
+        }
+
+        .material-name {
+            font-weight: 600;
+            color: var(--neon-cyan);
+            font-size: 1.1rem;
+        }
+
+        .material-quantity {
+            color: #8FA9B5;
+            font-size: 1.1rem;
+        }
+
+        /* ========================================
+           CONSEILS & ALERTES
+        ======================================== */
+        .tip-box {
+            background: linear-gradient(135deg, rgba(6, 214, 160, 0.15), rgba(0, 151, 157, 0.15));
+            border-left: 5px solid var(--success-green);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .tip-box.warning {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.15), rgba(255, 214, 10, 0.15));
+            border-left-color: var(--accent-orange);
+        }
+
+        .tip-box.info {
+            background: linear-gradient(135deg, rgba(0, 151, 157, 0.15), rgba(0, 240, 255, 0.15));
+            border-left-color: var(--arduino-cyan);
+        }
+
+        .tip-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .tip-box .tip-header {
+            color: var(--success-green);
+        }
+
+        .tip-box.warning .tip-header {
+            color: var(--accent-orange);
+        }
+
+        .tip-box.info .tip-header {
+            color: var(--neon-cyan);
+        }
+
+        .tip-content {
+            color: #B8E0E8;
+            line-height: 1.8;
+        }
+
+        /* ========================================
+           BADGES
+        ======================================== */
+        .badge-custom {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 0.3rem;
+        }
+
+        .badge-age {
+            background: rgba(255, 107, 53, 0.2);
+            color: var(--accent-orange);
+            border: 2px solid var(--accent-orange);
+        }
+
+        .badge-level {
+            background: rgba(6, 214, 160, 0.2);
+            color: var(--success-green);
+            border: 2px solid var(--success-green);
+        }
+
+        .badge-duration {
+            background: rgba(0, 151, 157, 0.2);
+            color: var(--neon-cyan);
+            border: 2px solid var(--arduino-cyan);
+        }
+
+        /* ========================================
+           TABLEAU
+        ======================================== */
+        .table-custom {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        .table-custom th,
+        .table-custom td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(0, 151, 157, 0.2);
+        }
+
+        .table-custom th {
+            background: rgba(0, 151, 157, 0.2);
+            color: var(--neon-cyan);
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .table-custom td {
+            color: #B8E0E8;
+        }
+
+        .table-custom tr:hover {
+            background: rgba(0, 151, 157, 0.1);
+        }
+
+        /* ========================================
+           FOOTER
+        ======================================== */
+        .footer-section {
+            background: rgba(5, 13, 21, 0.98);
+            border-top: 2px solid var(--arduino-cyan);
+            padding: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .footer-section p {
+            color: #A8DADC;
+            margin: 0.5rem 0;
+        }
+
+        /* ========================================
+           RESPONSIVE
+        ======================================== */
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 2rem;
+            }
+
+            .session-sheet {
+                margin: 2rem 1rem;
+                padding: 1.5rem;
+            }
+
+            .section-box {
+                padding: 1.5rem;
+            }
+
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .material-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-meta {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+        }
+
+        /* ========================================
+           ANIMATIONS
+        ======================================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-box {
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .section-box:nth-child(1) { animation-delay: 0.1s; }
+        .section-box:nth-child(2) { animation-delay: 0.2s; }
+        .section-box:nth-child(3) { animation-delay: 0.3s; }
+        .section-box:nth-child(4) { animation-delay: 0.4s; }
+        .section-box:nth-child(5) { animation-delay: 0.5s; }
+        .section-box:nth-child(6) { animation-delay: 0.6s; }
+        .section-box:nth-child(7) { animation-delay: 0.7s; }
+        .section-box:nth-child(8) { animation-delay: 0.8s; }
+
+
+/* ========================================
+   STYLES CSS PREMIUM POUR L'IMAGE HEADER - VERSION INLINE
+======================================== */
+
+/* Container principal de l'image dans le header - positionné à droite */
+.header-image-container {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 200px;
+    max-width: 200px;
+    perspective: 2000px;
+    z-index: 1;
+}
+
+/* Wrapper avec effets 3D avancés */
+.header-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    transform-style: preserve-3d;
+    animation: headerFloat 8s ease-in-out infinite, headerRotate3D 25s linear infinite;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.header-image-wrapper:hover {
+    animation-play-state: paused;
+    transform: scale(1.12) rotateY(20deg) rotateX(-8deg);
+}
+
+/* Image principale du header */
+.header-main-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 30px 60px rgba(0, 240, 255, 0.7)) 
+            drop-shadow(0 0 100px rgba(255, 107, 53, 0.5))
+            drop-shadow(0 0 150px rgba(6, 214, 160, 0.3));
+    transition: all 0.6s ease;
+}
+
+.header-image-wrapper:hover .header-main-image {
+    filter: drop-shadow(0 35px 70px rgba(0, 240, 255, 1)) 
+            drop-shadow(0 0 120px rgba(255, 107, 53, 0.7))
+            drop-shadow(0 0 180px rgba(6, 214, 160, 0.5))
+            brightness(1.2)
+            contrast(1.1);
+}
+
+/* Anneaux de lumière tournants premium */
+.glow-ring-header,
+.glow-ring-header-2 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.glow-ring-header {
+    width: 130%;
+    height: 130%;
+    border: 4px solid transparent;
+    border-top-color: var(--neon-cyan);
+    border-right-color: var(--arduino-cyan);
+    border-bottom-color: transparent;
+    animation: ringRotateHeader 5s linear infinite;
+    box-shadow: 0 0 40px var(--neon-cyan), 
+                inset 0 0 40px var(--neon-cyan),
+                0 0 80px rgba(0, 240, 255, 0.4);
+}
+
+.glow-ring-header-2 {
+    width: 155%;
+    height: 155%;
+    border: 3px solid transparent;
+    border-bottom-color: var(--accent-orange);
+    border-left-color: var(--neon-pink);
+    border-top-color: transparent;
+    animation: ringRotateHeader 7s linear infinite reverse;
+    box-shadow: 0 0 35px var(--accent-orange), 
+                inset 0 0 35px var(--accent-orange),
+                0 0 70px rgba(255, 107, 53, 0.4);
+}
+
+/* Étincelles électriques */
+.electric-spark {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    box-shadow: 0 0 25px currentColor, 0 0 50px currentColor;
+}
+
+.spark-1 {
+    top: 8%;
+    left: 12%;
+    background: var(--neon-cyan);
+    animation: sparkFloat1 6s ease-in-out infinite, sparkPulse 2s ease-in-out infinite;
+}
+
+.spark-2 {
+    top: 15%;
+    right: 10%;
+    background: var(--accent-orange);
+    animation: sparkFloat2 7s ease-in-out infinite, sparkPulse 2.3s ease-in-out infinite;
+}
+
+.spark-3 {
+    bottom: 12%;
+    left: 8%;
+    background: var(--neon-pink);
+    animation: sparkFloat3 8s ease-in-out infinite, sparkPulse 1.8s ease-in-out infinite;
+}
+
+.spark-4 {
+    bottom: 18%;
+    right: 15%;
+    background: var(--success-green);
+    animation: sparkFloat4 6.5s ease-in-out infinite, sparkPulse 2.1s ease-in-out infinite;
+}
+
+/* Ondes de pulsation */
+.pulse-wave {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--neon-cyan);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0;
+    animation: waveExpand 4s ease-out infinite;
+}
+
+.wave-2 {
+    animation-delay: 1.3s;
+    border-color: var(--accent-orange);
+}
+
+.wave-3 {
+    animation-delay: 2.6s;
+    border-color: var(--success-green);
+}
+
+/* Effet hologramme qui traverse l'image */
+.image-hologram {
+    position: absolute;
+    top: -100%;
+    left: -25%;
+    width: 40%;
+    height: 300%;
+    background: linear-gradient(
+        90deg, 
+        transparent 0%, 
+        rgba(0, 240, 255, 0.15) 25%,
+        rgba(255, 255, 255, 0.4) 50%, 
+        rgba(0, 240, 255, 0.15) 75%,
+        transparent 100%
+    );
+    transform: rotate(30deg);
+    animation: hologramSweep 10s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Ajustement du contenu header pour faire de la place à l'image */
+.header-content {
+    position: relative;
+    padding-right: 230px;
+}
+
+/* ========================================
+   ANIMATIONS KEYFRAMES
+======================================== */
+
+/* Animation de flottement du header */
+@keyframes headerFloat {
+    0%, 100% {
+        transform: translateY(0px) translateX(0px) scale(1);
+    }
+    25% {
+        transform: translateY(-25px) translateX(15px) scale(1.02);
+    }
+    50% {
+        transform: translateY(-15px) translateX(-15px) scale(0.98);
+    }
+    75% {
+        transform: translateY(-30px) translateX(8px) scale(1.01);
+    }
+}
+
+/* Rotation 3D continue */
+@keyframes headerRotate3D {
+    0% {
+        transform: rotateY(0deg) rotateX(0deg) rotateZ(0deg);
+    }
+    33% {
+        transform: rotateY(8deg) rotateX(4deg) rotateZ(2deg);
+    }
+    66% {
+        transform: rotateY(-8deg) rotateX(-4deg) rotateZ(-2deg);
+    }
+    100% {
+        transform: rotateY(0deg) rotateX(0deg) rotateZ(0deg);
+    }
+}
+
+/* Rotation des anneaux du header */
+@keyframes ringRotateHeader {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* Animation des étincelles - Flottement */
+@keyframes sparkFloat1 {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.9;
+    }
+    50% {
+        transform: translate(-30px, -40px) scale(1.8);
+        opacity: 1;
+    }
+}
+
+@keyframes sparkFloat2 {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.85;
+    }
+    50% {
+        transform: translate(40px, -30px) scale(1.6);
+        opacity: 1;
+    }
+}
+
+@keyframes sparkFloat3 {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.9;
+    }
+    50% {
+        transform: translate(-35px, 35px) scale(1.7);
+        opacity: 1;
+    }
+}
+
+@keyframes sparkFloat4 {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translate(30px, 40px) scale(1.5);
+        opacity: 1;
+    }
+}
+
+/* Pulsation des étincelles */
+@keyframes sparkPulse {
+    0%, 100% {
+        box-shadow: 0 0 25px currentColor, 0 0 50px currentColor;
+    }
+    50% {
+        box-shadow: 0 0 50px currentColor, 0 0 100px currentColor;
+    }
+}
+
+/* Expansion des ondes */
+@keyframes waveExpand {
+    0% {
+        width: 100%;
+        height: 100%;
+        opacity: 0.8;
+    }
+    100% {
+        width: 200%;
+        height: 200%;
+        opacity: 0;
+    }
+}
+
+/* Effet hologramme */
+@keyframes hologramSweep {
+    0% {
+        top: -100%;
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        top: 200%;
+        opacity: 0;
+    }
+}
+
+/* Effet pulse intensifié au survol */
+.header-image-wrapper:hover .glow-ring-header {
+    animation: ringRotateHeader 2.5s linear infinite, pulseGlowHeader 1.8s ease-in-out infinite;
+}
+
+.header-image-wrapper:hover .glow-ring-header-2 {
+    animation: ringRotateHeader 3.5s linear infinite reverse, pulseGlowHeader 1.8s ease-in-out infinite;
+}
+
+@keyframes pulseGlowHeader {
+    0%, 100% {
+        box-shadow: 0 0 40px var(--neon-cyan), 
+                    inset 0 0 40px var(--neon-cyan),
+                    0 0 80px rgba(0, 240, 255, 0.4);
+        border-width: 4px;
+    }
+    50% {
+        box-shadow: 0 0 80px var(--neon-cyan), 
+                    inset 0 0 80px var(--neon-cyan),
+                    0 0 150px rgba(0, 240, 255, 0.7);
+        border-width: 6px;
+    }
+}
+
+/* Effet de scan électronique */
+.header-image-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--neon-cyan),
+        transparent
+    );
+    animation: scanLine 6s linear infinite;
+    z-index: 4;
+    opacity: 0.6;
+}
+
+@keyframes scanLine {
+    0% {
+        left: -100%;
+        top: 0%;
+    }
+    50% {
+        left: 100%;
+        top: 50%;
+    }
+    100% {
+        left: -100%;
+        top: 100%;
+    }
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1200px) {
+    .header-image-container {
+        width: 180px;
+        max-width: 180px;
+    }
+    
+    .header-content {
+        padding-right: 210px;
+    }
+}
+
+@media (max-width: 992px) {
+    .header-image-container {
+        width: 160px;
+        max-width: 160px;
+    }
+    
+    .header-content {
+        padding-right: 180px;
+    }
+    
+    .electric-spark {
+        width: 8px;
+        height: 8px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Sur tablette et mobile, l'image passe au-dessus */
+    .header-image-container {
+        position: relative;
+        top: auto;
+        right: auto;
+        transform: none;
+        width: 200px;
+        max-width: 200px;
+        margin: 0 auto 2rem;
+    }
+    
+    .header-content {
+        padding-right: 0;
+    }
+    
+    .header-image-wrapper:hover {
+        transform: scale(1.08);
+    }
+    
+    .electric-spark {
+        width: 8px;
+        height: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-image-container {
+        width: 160px;
+        max-width: 160px;
+        margin-bottom: 1.5rem;
+    }
+    
+    .glow-ring-header,
+    .glow-ring-header-2 {
+        border-width: 3px;
+    }
+    
+    .electric-spark {
+        width: 6px;
+        height: 6px;
+    }
+}
+
+/* Amélioration des performances */
+.header-image-wrapper,
+.glow-ring-header,
+.glow-ring-header-2,
+.electric-spark,
+.pulse-wave,
+.image-hologram {
+    will-change: transform, opacity;
+}
+
+/* Désactivation de l'impression pour les effets */
+@media print {
+    .header-image-container {
+        animation: none !important;
+        position: relative !important;
+        top: auto !important;
+        right: auto !important;
+        transform: none !important;
+        width: 150px !important;
+        margin: 0 auto 1rem !important;
+    }
+    
+    .header-content {
+        padding-right: 0 !important;
+    }
+    
+    .header-image-wrapper,
+    .header-image-wrapper * {
+        animation: none !important;
+    }
+}
+
+/* ========================================
+   BOUTON RETOUR EN HAUT PREMIUM
+======================================== */
+
+.back-to-top-premium {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--arduino-cyan), var(--arduino-dark));
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(0, 151, 157, 0.6);
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0) rotate(-180deg);
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    overflow: visible;
+}
+
+.back-to-top-premium.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1) rotate(0deg);
+}
+
+.back-to-top-premium:hover {
+    transform: scale(1.15) translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 240, 255, 0.8),
+                0 0 60px rgba(0, 240, 255, 0.5);
+}
+
+.back-to-top-premium:active {
+    transform: scale(0.95);
+}
+
+/* Icône fusée */
+.btn-icon {
+    position: relative;
+    z-index: 3;
+    font-size: 1.8rem;
+    color: white;
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+}
+
+.back-to-top-premium:hover .btn-icon {
+    transform: translateY(-3px);
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 1));
+}
+
+.back-to-top-premium.scrolling .btn-icon {
+    animation: rocketLaunch 2s ease-in-out;
+}
+
+@keyframes rocketLaunch {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-5px) rotate(-10deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+    75% {
+        transform: translateY(-5px) rotate(-5deg);
+    }
+}
+
+/* Anneaux lumineux tournants */
+.btn-glow-ring,
+.btn-glow-ring-2 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.btn-glow-ring {
+    width: 90px;
+    height: 90px;
+    border: 3px solid transparent;
+    border-top-color: var(--neon-cyan);
+    border-right-color: var(--neon-cyan);
+    transform: translate(-50%, -50%);
+    animation: btnRingRotate 3s linear infinite;
+    box-shadow: 0 0 20px var(--neon-cyan);
+    opacity: 0.7;
+}
+
+.btn-glow-ring-2 {
+    width: 110px;
+    height: 110px;
+    border: 2px solid transparent;
+    border-bottom-color: var(--accent-orange);
+    border-left-color: var(--accent-orange);
+    transform: translate(-50%, -50%);
+    animation: btnRingRotate 4s linear infinite reverse;
+    box-shadow: 0 0 15px var(--accent-orange);
+    opacity: 0.6;
+}
+
+@keyframes btnRingRotate {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.back-to-top-premium.scrolling .btn-glow-ring {
+    animation: btnRingRotate 0.5s linear infinite, ringPulse 0.5s ease-in-out infinite;
+}
+
+.back-to-top-premium.scrolling .btn-glow-ring-2 {
+    animation: btnRingRotate 0.6s linear infinite reverse, ringPulse 0.5s ease-in-out infinite;
+}
+
+@keyframes ringPulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+/* Particules */
+.btn-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--neon-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--neon-cyan);
+    opacity: 0;
+}
+
+.particle:nth-child(1) { top: 50%; left: 50%; }
+.particle:nth-child(2) { top: 50%; left: 50%; }
+.particle:nth-child(3) { top: 50%; left: 50%; }
+.particle:nth-child(4) { top: 50%; left: 50%; }
+.particle:nth-child(5) { top: 50%; left: 50%; }
+.particle:nth-child(6) { top: 50%; left: 50%; }
+
+.back-to-top-premium:hover .particle {
+    animation: particleExplode 1.5s ease-out infinite;
+}
+
+.particle:nth-child(1) { animation-delay: 0s; }
+.particle:nth-child(2) { animation-delay: 0.25s; }
+.particle:nth-child(3) { animation-delay: 0.5s; }
+.particle:nth-child(4) { animation-delay: 0.75s; }
+.particle:nth-child(5) { animation-delay: 1s; }
+.particle:nth-child(6) { animation-delay: 1.25s; }
+
+@keyframes particleExplode {
+    0% {
+        transform: translate(-50%, -50%) translate(0, 0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) translate(calc(var(--tx) * 40px), calc(var(--ty) * 40px));
+        opacity: 0;
+    }
+}
+
+.particle:nth-child(1) { --tx: 0; --ty: -1; }
+.particle:nth-child(2) { --tx: 0.866; --ty: -0.5; }
+.particle:nth-child(3) { --tx: 0.866; --ty: 0.5; }
+.particle:nth-child(4) { --tx: 0; --ty: 1; }
+.particle:nth-child(5) { --tx: -0.866; --ty: 0.5; }
+.particle:nth-child(6) { --tx: -0.866; --ty: -0.5; }
+
+/* Trainée de fusée */
+.btn-rocket-trail {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    width: 4px;
+    height: 0;
+    background: linear-gradient(to bottom, 
+        var(--accent-orange),
+        var(--warning-yellow),
+        transparent
+    );
+    transform: translateX(-50%);
+    opacity: 0;
+    pointer-events: none;
+    filter: blur(2px);
+}
+
+.back-to-top-premium.scrolling .btn-rocket-trail {
+    animation: trailGrow 2s ease-out;
+}
+
+@keyframes trailGrow {
+    0% {
+        height: 0;
+        opacity: 0;
+    }
+    20% {
+        height: 60px;
+        opacity: 1;
+    }
+    100% {
+        height: 150px;
+        opacity: 0;
+    }
+}
+
+/* Anneau de progression */
+.btn-progress-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 70px;
+    height: 70px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.back-to-top-premium.scrolling .btn-progress-ring {
+    opacity: 1;
+}
+
+.progress-circle {
+    fill: none;
+    stroke: var(--neon-cyan);
+    stroke-width: 3;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: center;
+    stroke-dasharray: 201.06;
+    stroke-dashoffset: 201.06;
+    filter: drop-shadow(0 0 5px var(--neon-cyan));
+}
+
+/* Animation de célébration à l'arrivée */
+.back-to-top-premium.celebrate {
+    animation: celebrate 0.6s ease-out;
+}
+
+@keyframes celebrate {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.3) rotate(10deg); }
+    50% { transform: scale(0.9) rotate(-10deg); }
+    75% { transform: scale(1.2) rotate(5deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+.back-to-top-premium.celebrate .particle {
+    animation: celebrateParticles 0.6s ease-out !important;
+}
+
+@keyframes celebrateParticles {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) 
+                   translate(calc(var(--tx) * 60px), calc(var(--ty) * 60px))
+                   scale(2);
+        opacity: 0;
+    }
+}
+
+/* Effet d'onde au clic */
+.back-to-top-premium::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, var(--neon-cyan) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.back-to-top-premium:active::before {
+    animation: clickWave 0.6s ease-out;
+}
+
+@keyframes clickWave {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(2.5);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .back-to-top-premium {
+        width: 60px;
+        height: 60px;
+        bottom: 30px;
+        right: 30px;
+    }
+    
+    .btn-icon {
+        font-size: 1.5rem;
+    }
+    
+    .btn-glow-ring {
+        width: 75px;
+        height: 75px;
+    }
+    
+    .btn-glow-ring-2 {
+        width: 90px;
+        height: 90px;
+    }
+    
+    .btn-progress-ring {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    .back-to-top-premium {
+        width: 55px;
+        height: 55px;
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .btn-icon {
+        font-size: 1.3rem;
+    }
+}
+
+/* Mode impression - masquer le bouton */
+@media print {
+    .back-to-top-premium {
+        display: none !important;
+    }
+}
+
+/* ========================================
+   BOUTON RETOUR EN HAUT PREMIUM
+======================================== */
+    </style>
+</head>
+<body>
+
+    <!-- BARRE DE NAVIGATION RESPONSIVE -->
+    <nav class="main-navbar" id="mainNavbar">
+        <div class="navbar-container">
+            <a href="#" class="navbar-brand">
+                <i class="fas fa-microchip"></i>
+                <span>MODE 83</span>
+            </a>
+
+            <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="#informations"><i class="fas fa-info-circle"></i> Informations</a></li>
+                <li><a href="#objectifs"><i class="fas fa-bullseye"></i> Objectifs</a></li>
+                <li><a href="#materiel"><i class="fas fa-box"></i> Matériel</a></li>
+                <li><a href="#deroulement"><i class="fas fa-clock"></i> Déroulement</a></li>
+                <li><a href="#evaluation"><i class="fas fa-chart-line"></i> Évaluation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    
+<!-- Header -->
+<header class="header-section" role="banner">
+    <div class="container">
+        <div class="header-content">
+            <!-- IMAGE AVEC EFFETS PREMIUM - POSITIONNÉE À DROITE -->
+            <div class="header-image-container">
+                <div class="header-image-wrapper">
+                    <div class="glow-ring-header"></div>
+                    <div class="glow-ring-header-2"></div>
+                    <div class="electric-spark spark-1"></div>
+                    <div class="electric-spark spark-2"></div>
+                    <div class="electric-spark spark-3"></div>
+                    <div class="electric-spark spark-4"></div>
+                    <div class="pulse-wave wave-1"></div>
+                    <div class="pulse-wave wave-2"></div>
+                    <div class="pulse-wave wave-3"></div>
+                    <img src="favicon.webp" alt="Atelier Arduino LED" class="header-main-image" loading="eager">
+                    <div class="image-hologram"></div>
+                </div>
+            </div>
+            
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+                <div>
+                    <h1 class="header-title">
+                        <i class="fas fa-chalkboard-teacher"></i> FICHE DE SÉANCE
+                    </h1>
+                    <p class="header-subtitle">Atelier Arduino - Faire clignoter une LED</p>
+                    <div class="header-meta">
+                        <span class="meta-item">
+                            <i class="fas fa-users"></i> 11-15 ans
+                        </span>
+                        <span class="meta-item">
+                            <i class="fas fa-clock"></i> 2h00
+                        </span>
+                        <span class="meta-item">
+                            <i class="fas fa-signal"></i> Débutant
+                        </span>
+                        <span class="meta-item">
+                            <i class="fas fa-user-friends"></i> 10-15 participants
+                        </span>
+                    </div>
+                </div>
+                <button class="print-btn no-print" onclick="window.print()">
+                    <i class="fas fa-print me-2"></i>Imprimer
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <!-- Contenu Principal -->
+    <div class="session-sheet" role="main">
+
+        <!-- Informations Générales -->
+        <div class="section-box" id="informations">
+            <h2 class="section-title">
+                <i class="fas fa-info-circle"></i> Informations générales
+            </h2>
+            
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-card-icon" style="color: var(--accent-orange);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="info-card-title">Public</div>
+                    <div class="info-card-value">11-15 ans</div>
+                    <div class="info-card-text">Collégiens</div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-icon" style="color: var(--arduino-cyan);">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="info-card-title">Durée</div>
+                    <div class="info-card-value">2h00</div>
+                    <div class="info-card-text">Avec pause</div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-icon" style="color: var(--success-green);">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <div class="info-card-title">Groupe</div>
+                    <div class="info-card-value">10-15</div>
+                    <div class="info-card-text">Participants</div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-icon" style="color: var(--warning-yellow);">
+                        <i class="fas fa-signal"></i> 
+                    </div>
+                    <div class="info-card-title">Niveau</div>
+                    <div class="info-card-value">★☆☆</div>
+                    <div class="info-card-text">Débutant</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem;">
+                <p style="color: #B8E0E8; font-size: 1.3rem; line-height: 1.8;">
+                    <strong style="color: var(--neon-cyan);">Description :</strong><br>
+                    Atelier pratique d'initiation à l'Arduino Uno R3 et à l'électronique. <br> Les participants découvriront 
+                    les bases de la programmation embarquée en réalisant leur premier projet : <br> Faire clignoter une LED. <br> 
+                    Cet atelier combine découverte théorique, manipulation pratique et créativité pour une approche 
+                    ludique et pédagogique de l'électronique et du code.
+                </p>
+            </div>
+        </div>
+
+        <!-- Objectifs Pédagogiques -->
+        <div class="section-box" id="objectifs">
+            <h2 class="section-title">
+                <i class="fas fa-bullseye"></i> Objectifs pédagogiques
+            </h2>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <h3 style="color: var(--neon-cyan); margin-bottom: 1rem; font-size: 1.4rem;">
+                    <i class="fas fa-graduation-cap"></i> Objectifs de connaissances
+                </h3>
+                <ul class="objectives-list" style="font-size: 1.3rem;">
+                    <li>Découvrir l'Arduino Uno R3 et ses composants principaux</li>
+                    <li>Comprendre le principe de fonctionnement d'une LED et d'une résistance</li>
+                    <li>Identifier les broches numériques et leur rôle (GND, 5V, pins)</li>
+                    <li>Connaître les notions de tension, courant et résistance électrique</li>
+                </ul>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <h3 style="color: var(--neon-cyan); margin-bottom: 1rem; font-size: 1.4rem;">
+                    <i class="fas fa-cogs"></i> Objectifs de savoir-faire
+                </h3>
+                <ul class="objectives-list" style="font-size: 1.3rem;">
+                    <li>Câbler un circuit simple sur une breadboard</li>
+                    <li>Utiliser l'IDE Arduino pour écrire et téléverser un programme</li>
+                    <li>Modifier un code pour changer le comportement d'une LED</li>
+                    <li>Débugger un montage électronique simple</li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 style="color: var(--neon-cyan); margin-bottom: 1rem; font-size: 1.4rem;">
+                    <i class="fas fa-heart"></i> Objectifs de savoir-être
+                </h3>
+                <ul class="objectives-list" style="font-size: 1.3rem;">
+                    <li>Développer l'autonomie et la confiance en soi face à la technologie</li>
+                    <li>Collaborer et s'entraider au sein d'un groupe</li>
+                    <li>Faire preuve de curiosité et de persévérance face aux erreurs</li>
+                    <li>Respecter le matériel et les règles de sécurité</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Prérequis -->
+        <div class="section-box">
+            <h2 class="section-title">
+                <i class="fas fa-clipboard-check"></i> Prérequis
+            </h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                <div class="tip-box">
+                    <div class="tip-header" style="font-size: 1.4rem;">
+                        <i class="fas fa-user-graduate"></i> Pour les participants
+                    </div>
+                    <div class="tip-content" style="font-size: 1.2rem;">
+                        <strong>✓</strong> Aucun prérequis technique nécessaire<br>
+                        <strong>✓</strong> Savoir lire et écrire (niveau 6ème minimum)<br>
+                        <strong>✓</strong> Curiosité pour la technologie et l'électronique
+                    </div>
+                </div>
+
+                <div class="tip-box info">
+                    <div class="tip-header" style="font-size: 1.4rem;">
+                        <i class="fas fa-chalkboard-teacher"></i> Pour l'animateur
+                    </div>
+                    <div class="tip-content" style="font-size: 1.2rem;">
+                        <strong>✓</strong> Connaissances de base en Arduino<br>
+                        <strong>✓</strong> Maîtrise de l'IDE Arduino<br>
+                        <strong>✓</strong> Pédagogie adaptée aux adolescents<br>
+                        <strong>✓</strong> Capacité à gérer un groupe
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Matériel Nécessaire -->
+        <div class="section-box" id="materiel">
+            <h2 class="section-title">
+                <i class="fas fa-toolbox"></i> Matériel nécessaire
+            </h2>
+            
+            <h3 style="color: var(--neon-cyan); margin-bottom: 1rem; font-size: 1.4rem;">
+                <i class="fas fa-box"></i> Par binôme (5-8 postes)
+            </h3>
+            <div class="material-grid">
+                <div class="material-item">
+                    <div class="material-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <div class="material-info">
+                        <div class="material-name">Arduino Uno R3</div>
+                        <div class="material-quantity">1 unité</div>
+                    </div>
+                </div>
+
+                <div class="material-item">
+                    <div class="material-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="material-info">
+                        <div class="material-name">LED</div>
+                        <div class="material-quantity">3 unités (rouge, verte, bleue)</div>
+                    </div>
+                </div>
+
+                <div class="material-item">
+                    <div class="material-icon">
+                        <i class="fas fa-grip-lines"></i>
+                    </div>
+                    <div class="material-info">
+                        <div class="material-name">Résistances 220Ω</div>
+                        <div class="material-quantity">3 unités</div>
+                    </div>
+                </div>
+
+                <div class="material-item">
+                    <div class="material-icon">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <div class="material-info">
+                        <div class="material-name">Fils jumper</div>
+                        <div class="material-quantity">10 unités</div>
+                    </div>
+                </div>
+
+                <div class="material-item">
+                    <div class="material-icon">
+                        <i class="fas fa-th"></i>
+                    </div>
+                    <div class="material-info">
+                        <div class="material-name">Breadboard</div>
+                        <div class="material-quantity">1 unité</div>
+                    </div>
+                </div>
+
+                <div class="material-item">
+                    <div class="material-icon">
+                        <!-- <i class="fas fa-usb"></i> -->
+                        <!-- <i class="fas fa-usb-symbol"></i> -->
+                         <i class="bi bi-usb-plug"></i>
+                    </div>
+                    <div class="material-info">
+                        <div class="material-name">Câble USB A-B</div>
+                        <div class="material-quantity">1 unité</div>
+                    </div>
+                </div>
+
+                <div class="material-item">
+                    <div class="material-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <div class="material-info">
+                        <div class="material-name">Ordinateur</div>
+                        <div class="material-quantity">1 unité (avec Arduino IDE)</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color: var(--neon-cyan); margin: 2rem 0 1rem; font-size: 1.4rem;">
+                <i class="fas fa-presentation"></i> Matériel pédagogique
+            </h3>
+            <div class="material-grid">
+                <div class="material-item">
+                    <div class="material-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="material-info">
+                        <div class="material-name">Vidéoprojecteur</div>
+                        <div class="material-quantity">Pour démonstrations</div>
+                    </div>
+                </div>
+
+                <div class="material-item">
+                    <div class="material-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="material-info">
+                        <div class="material-name">Support de cours</div>
+                        <div class="material-quantity">Format PDF</div>
+                    </div>
+                </div>
+
+                <div class="material-item">
+                    <div class="material-icon">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="material-info">
+                        <div class="material-name">Schémas de câblage</div>
+                        <div class="material-quantity">Grands formats affichés</div>
+                    </div>
+                </div>
+
+                <div class="material-item">
+                    <div class="material-icon">
+                        <i class="fas fa-marker"></i>
+                    </div>
+                    <div class="material-info">
+                        <div class="material-name">Tableau blanc</div>
+                        <div class="material-quantity">+ marqueurs</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Déroulement de la Séance -->
+        <div class="section-box" id="deroulement">
+            <h2 class="section-title">
+                <i class="fas fa-list-ol"></i> Déroulement de la séance (2h00)
+            </h2>
+
+            <div class="timeline-container">
+                <!-- Phase 1 -->
+                <div class="timeline-step">
+                    <div class="timeline-header">
+                        <div class="timeline-title">
+                            <i class="fas fa-rocket"></i> Phase 1 : Accueil et introduction
+                        </div>
+                        <div class="timeline-duration">
+                            <i class="fas fa-clock"></i> 15 min
+                        </div>
+                    </div>
+                    <div class="timeline-content">
+                        <p><strong>Objectif :</strong> Créer une dynamique de groupe et présenter l'atelier</p>
+                        <ul>
+                            <li><strong>Accueil chaleureux :</strong> Présentation de l'animateur et tour de table des participants</li>
+                            <li><strong>Brise-glace :</strong> "Qui a déjà vu ou utilisé un Arduino ? Qu'est-ce que vous imaginez faire avec ?"</li>
+                            <li><strong>Présentation :</strong> Objectifs de l'atelier, déroulé de la séance et règles de base</li>
+                            <li><strong>Motivation :</strong> Vidéo courte (2-3 min) de projets Arduino inspirants réalisés par des jeunes</li>
+                        </ul>
+                        
+                        <div class="tip-box" style="margin-top: 1rem;">
+                            <div class="tip-header" style="font-size: 1.4rem;">
+                                <i class="fas fa-lightbulb"></i> Conseil d'animation
+                            </div>
+                            <div class="tip-content">
+                                Créez une atmosphère détendue et encourageante. Valorisez la curiosité et précisez qu'il n'y a pas de "mauvaise question". 
+                                Insistez sur le droit à l'erreur et l'apprentissage par la pratique.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="timeline-step">
+                    <div class="timeline-header">
+                        <div class="timeline-title">
+                            <i class="fas fa-graduation-cap"></i> Phase 2 : Découverte de l'Arduino
+                        </div>
+                        <div class="timeline-duration">
+                            <i class="fas fa-clock"></i> 20 min
+                        </div>
+                    </div>
+                    <div class="timeline-content">
+                        <p><strong>Objectif :</strong> Comprendre ce qu'est l'Arduino et ses composants</p>
+                        <ul>
+                            <li><strong>Présentation physique :</strong> Montrer une carte Arduino et nommer les éléments (microcontrôleur, broches, USB, etc.)</li>
+                            <li><strong>Analogie pédagogique :</strong> "L'Arduino, c'est comme un cerveau programmable pour objets"</li>
+                            <li><strong>Démonstration :</strong> Allumer la LED intégrée (pin 13) pour montrer que ça fonctionne</li>
+                            <li><strong>Manipulation :</strong> Distribution du matériel, les participants découvrent leur kit</li>
+                            <li><strong>Sécurité :</strong> Expliquer les précautions (polarité LED, pas de court-circuit, branchements à l'arrêt)</li>
+                        </ul>
+                        
+                        <div class="tip-box warning" style="margin-top: 1rem;">
+                            <div class="tip-header" style="font-size: 1.4rem;">
+                                <i class="fas fa-exclamation-triangle"></i> Points d'attention
+                            </div>
+                            <div class="tip-content">
+                                • Vérifier que tous les ordinateurs ont l'IDE Arduino installé<br>
+                                • Prévoir des cartes Arduino de secours en cas de défaillance<br>
+                                • Insister sur le respect du matériel (fragile et coûteux)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="timeline-step">
+                    <div class="timeline-header">
+                        <div class="timeline-title">
+                            <i class="fas fa-plug"></i> Phase 3 : Le Circuit électrique
+                        </div>
+                        <div class="timeline-duration">
+                            <i class="fas fa-clock"></i> 25 min
+                        </div>
+                    </div>
+                    <div class="timeline-content">
+                        <p><strong>Objectif :</strong> Réaliser le câblage de la LED</p>
+                        <ul>
+                            <li><strong>Mini-cours :</strong> Explication simple de la LED, résistance, GND et +5V (avec schéma au tableau)</li>
+                            <li><strong>Démonstration collective :</strong> Câblage pas à pas sur breadboard projeté en grand</li>
+                            <li><strong>Pratique guidée :</strong> Les participants reproduisent le montage sur leur poste</li>
+                            <li><strong>Vérification :</strong> Passage de l'animateur pour valider chaque montage</li>
+                            <li><strong>Troubleshooting :</strong> Aide individuelle pour les montages incorrects</li>
+                        </ul>
+                        
+                        <div class="tip-box" style="margin-top: 1rem;">
+                            <div class="tip-header" style="font-size: 1.3rem;">
+                                <i class="fas fa-lightbulb"></i> Astuce pédagogique
+                            </div>
+                            <div class="tip-content">
+                                Utiliser des couleurs de fils cohérentes : rouge pour +5V, noir pour GND, autres couleurs pour les signaux. 
+                                Encourager l'entraide entre binômes et valoriser ceux qui terminent en premier en leur demandant d'aider les autres.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 4 -->
+                <div class="timeline-step">
+                    <div class="timeline-header">
+                        <div class="timeline-title">
+                            <i class="fas fa-coffee"></i> Phase 4 : Pause
+                        </div>
+                        <div class="timeline-duration">
+                            <i class="fas fa-clock"></i> 15 min
+                        </div>
+                    </div>
+                    <div class="timeline-content">
+                        <p>Pause méritée ! Les participants peuvent échanger, observer les montages des autres, poser des questions informelles.</p>
+                        <div class="tip-box info" style="margin-top: 1rem;">
+                            <div class="tip-header" style="font-size: 1.3rem;">
+                                <i class="fas fa-info-circle"></i> Pendant la pause
+                            </div>
+                            <div class="tip-content">
+                                Restez disponible pour répondre aux questions. <br> C'est souvent un bon moment pour détecter les participants 
+                                en difficulté ou au contraire très motivés. <br> Préparez le vidéoprojecteur pour la démonstration du code.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 5 -->
+                <div class="timeline-step">
+                    <div class="timeline-header">
+                        <div class="timeline-title">
+                            <i class="fas fa-code"></i> Phase 5 : Premier programme
+                        </div>
+                        <div class="timeline-duration">
+                            <i class="fas fa-clock"></i> 30 min
+                        </div>
+                    </div>
+                    <div class="timeline-content">
+                        <p><strong>Objectif :</strong> Comprendre et téléverser le code Blink</p>
+                        <ul>
+                            <li><strong>Présentation de l'IDE :</strong> Interface, boutons principaux (vérifier, téléverser, moniteur série)</li>
+                            <li><strong>Explication du code :</strong> Ligne par ligne avec analogies simples
+                                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                                    <li>setup() = "les instructions de démarrage"</li>
+                                    <li>loop() = "ce qui se répète en boucle"</li>
+                                    <li>digitalWrite() = "allumer/éteindre"</li>
+                                    <li>delay() = "attendre"</li>
+                                </ul>
+                            </li>
+                            <li><strong>Écriture collective :</strong> Code écrit ensemble et expliqué (projeté)</li>
+                            <li><strong>Téléversement :</strong> Chaque binôme transfère le programme sur son Arduino</li>
+                            <li><strong>Moment magique :</strong> "La LED clignote ! 🎉" - Célébrer ce premier succès !</li>
+                        </ul>
+                        
+                        <div class="tip-box warning" style="margin-top: 1rem;">
+                            <div class="tip-header" style="font-size: 1.4rem;">
+                                <i class="fas fa-bug"></i> Gestion des erreurs courantes
+                            </div>
+                            <div class="tip-content">
+                                • <strong>Port COM introuvable :</strong> Vérifier la connexion USB et le pilote<br>
+                                • <strong>LED ne clignote pas :</strong> Vérifier polarité et connexions<br>
+                                • <strong>Erreur de compilation :</strong> Vérifier point-virgules et accolades<br>
+                                Prévoir 5-10 min supplémentaires pour le débogage collectif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 6 -->
+                <div class="timeline-step">
+                    <div class="timeline-header">
+                        <div class="timeline-title">
+                            <i class="fas fa-palette"></i> Phase 6 : Personnalisation et Défis
+                        </div>
+                        <div class="timeline-duration">
+                            <i class="fas fa-clock"></i> 15 min
+                        </div>
+                    </div>
+                    <div class="timeline-content">
+                        <p><strong>Objectif :</strong> Expérimenter et créer des variations</p>
+                        <ul>
+                            <li><strong>Modifications guidées :</strong>
+                                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                                    <li>Changer la vitesse de clignotement (modifier delay)</li>
+                                    <li>Créer des motifs (long/court, rapide/lent)</li>
+                                    <li>Ajouter une 2ème LED de couleur différente</li>
+                                </ul>
+                            </li>
+                            <li><strong>Mini-défis :</strong>
+                                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                                    <li>🎯 Défi 1 : Faire un SOS en morse (••• --- •••)</li>
+                                    <li>🎯 Défi 2 : Créer un feu tricolore (rouge → orange → vert)</li>
+                                    <li>🎯 Défi 3 : Alterner 2 LEDs (l'une s'allume quand l'autre s'éteint)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Créativité libre :</strong> Les participants imaginent leur propre séquence</li>
+                        </ul>
+                        
+                        <div class="tip-box" style="margin-top: 1rem;">
+                            <div class="tip-header" style="font-size: 1.4rem;">
+                                <i class="fas fa-star"></i> Valorisation
+                            </div>
+                            <div class="tip-content">
+                                Encouragez la créativité ! Faites tester les créations entre binômes. Prenez en photo/vidéo les réalisations 
+                                les plus originales. Créez une ambiance de "démonstration finale" où chacun montre sa création.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 7 -->
+                <div class="timeline-step">
+                    <div class="timeline-header">
+                        <div class="timeline-title">
+                            <i class="fas fa-comments"></i> Phase 7 : Bilan et perspectives
+                        </div>
+                        <div class="timeline-duration">
+                            <i class="fas fa-clock"></i> 5 min
+                        </div>
+                    </div>
+                    <div class="timeline-content">
+                        <p><strong>Objectif :</strong> Ancrer les apprentissages et ouvrir sur la suite</p>
+                        <ul>
+                            <li><strong>Récapitulatif :</strong> "Qu'avez-vous appris aujourd'hui ?" (réponses orales)</li>
+                            <li><strong>Valorisation :</strong> Féliciter le groupe pour les réalisations</li>
+                            <li><strong>Ouverture :</strong> Montrer rapidement d'autres possibilités (capteurs, moteurs, écrans, etc.)</li>
+                            <li><strong>Ressources :</strong> Donner des liens vers tutoriels Arduino adaptés aux jeunes</li>
+                            <li><strong>Évaluation :</strong> Mini-questionnaire de satisfaction (optionnel, 2 min)</li>
+                        </ul>
+                        
+                        <div class="tip-box info" style="margin-top: 1rem;">
+                            <div class="tip-header" style="font-size: 1.3rem;">
+                                <i class="fas fa-forward"></i> Pour aller plus loin
+                            </div>
+                            <div class="tip-content">
+                                Proposer un atelier suivant sur les capteurs (bouton, température, lumière) ou les servomoteurs. <br> 
+                                Créer un groupe/canal de communication pour partager des ressources et projets entre ateliers.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conseils d'Animation -->
+        <div class="section-box">
+            <h2 class="section-title">
+                <i class="fas fa-chalkboard-teacher"></i> Conseils d'animation
+            </h2>
+
+            <div class="tip-box">
+                <div class="tip-header" style="font-size: 1.4rem;">
+                    <i class="fas fa-users"></i> Gestion de groupe
+                </div>
+                <div class="tip-content" style="font-size: 1.3rem;">
+                    • <strong>Former des binômes hétérogènes</strong> : mélanger les niveaux pour favoriser l'entraide<br>
+                    • <strong>Circuler constamment</strong> : être disponible et repérer les difficultés rapidement<br>
+                    • <strong>Valoriser les réussites</strong> : célébrer chaque étape franchie, même petite<br>
+                    • <strong>Gérer le rythme</strong> : prévoir des activités bonus pour ceux qui avancent vite
+                </div>
+            </div>
+
+            <div class="tip-box warning">
+                <div class="tip-header" style="font-size: 1.4rem;">
+                    <i class="fas fa-shield-alt"></i> Sécurité et discipline
+                </div>
+                <div class="tip-content" style="font-size: 1.3rem;">
+                    • <strong>Règles claires dès le début</strong> : respect du matériel, écoute, levée de main pour questions<br>
+                    • <strong>Pas de manipulation électrique dangereuse</strong> : rester sur du 5V maximum<br>
+                    • <strong>Supervision des branchements</strong> : vérifier avant la mise sous tension<br>
+                    • <strong>Rangement organisé</strong> : chaque chose à sa place en fin de séance
+                </div>
+            </div>
+
+            <div class="tip-box info">
+                <div class="tip-header" style="font-size: 1.4rem;">
+                    <i class="fas fa-comments"></i> Communication
+                </div>
+                <div class="tip-content" style="font-size: 1.3rem;">
+                    • <strong>Langage adapté</strong> : éviter le jargon technique, utiliser des analogies du quotidien<br>
+                    • <strong>Démonstrations visuelles</strong> : montrer plutôt qu'expliquer longtemps<br>
+                    • <strong>Questions ouvertes</strong> : "Pourquoi pensez-vous que...?" plutôt que "C'est à cause de..."<br>
+                    • <strong>Feedback positif</strong> : encourager les tentatives, dédramatiser les erreurs
+                </div>
+            </div>
+        </div>
+
+        <!-- Différenciation Pédagogique -->
+        <div class="section-box">
+            <h2 class="section-title">
+                <i class="fas fa-layer-group"></i> Différenciation pédagogique
+            </h2>
+
+            <table class="table-custom">
+                <thead>
+                    <tr>
+                        <th>Profil</th>
+                        <th>Adaptations</th>
+                        <th>Activités Bonus</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong style="color: var(--success-green); font-size: 1.3rem;">Débutants / En difficulté</strong></td>
+                        <td style="font-size: 1.2rem;">
+                            • Schémas couleur simplifiés<br>
+                            • Accompagnement renforcé<br>
+                            • Étapes très détaillées<br>
+                            • Binôme avec un participant plus à l'aise
+                        </td>
+                        <td style="font-size: 1.2rem;">
+                            • Se concentrer sur un clignotement simple<br>
+                            • Varier juste la vitesse<br>
+                            • Maîtriser les bases avant d'aller plus loin
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong style="color: var(--arduino-cyan);">Niveau Intermédiaire</strong></td>
+                        <td style="font-size: 1.2rem;">
+                            • Autonomie progressive<br>
+                            • Encourager à aider les autres<br>
+                            • Proposer des variations
+                        </td>
+                        <td>
+                            • Ajouter une 2ème LED<br>
+                            • Créer des motifs personnalisés<br>
+                            • Expérimenter avec différentes résistances
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong style="color: var(--accent-orange);">Avancés / Rapides</strong></td>
+                        <td style="font-size: 1.2rem;">
+                            • Liberté d'exploration<br>
+                            • Défis plus complexes<br>
+                            • Rôle de tuteur
+                        </td>
+                        <td style="font-size: 1.2rem;">
+                            • SOS en morse<br>
+                            • Feu tricolore (3 LEDs)<br>
+                            • Chenillard (4-5 LEDs en séquence)<br>
+                            • Découvrir analogWrite (PWM) pour intensité variable
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Évaluation -->
+        <div class="section-box" id="evaluation">
+            <h2 class="section-title">
+                <i class="fas fa-clipboard-check"></i> Évaluation
+            </h2>
+
+            <h3 style="color: var(--neon-cyan); margin-bottom: 1rem; font-size: 1.4rem;">
+                <i class="fas fa-eye"></i> Observation pendant l'atelier
+            </h3>
+            <ul style="color: #B8E0E8; line-height: 2; margin-bottom: 2rem; font-size: 1.2rem;">
+                <li>✓ Le participant réalise-t-il correctement le câblage ?</li>
+                <li>✓ Comprend-il le rôle de chaque composant (LED, résistance, GND) ?</li>
+                <li>✓ Est-il capable de modifier le code pour changer le comportement ?</li>
+                <li>✓ Fait-il preuve d'autonomie et de persévérance face aux erreurs ?</li>
+                <li>✓ Collabore-t-il avec son binôme et les autres ?</li>
+            </ul>
+
+            <h3 style="color: var(--neon-cyan); margin-bottom: 1rem; font-size: 1.4rem;">
+                <i class="fas fa-check-circle"></i> Critères de réussite
+            </h3>
+            <div class="info-cards" style="margin-bottom: 2rem;">
+                <div class="info-card">
+                    <div class="info-card-icon" style="color: var(--success-green);">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="info-card-title">Acquis</div>
+                    <div class="info-card-text" style="text-align: left; padding: 0 1rem;">
+                        • Circuit fonctionnel<br>
+                        • LED qui clignote<br>
+                        • Modifications réussies<br>
+                        • Autonomie
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-icon" style="color: var(--arduino-cyan);">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="info-card-title">En cours</div>
+                    <div class="info-card-text" style="text-align: left; padding: 0 1rem;">
+                        • Circuit avec aide<br>
+                        • Comprend le principe<br>
+                        • Modifications simples<br>
+                        • Besoin d'assistance
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-icon" style="color: var(--accent-orange);">
+                        <i class="fas fa-redo"></i>
+                    </div>
+                    <div class="info-card-title">À consolider</div>
+                    <div class="info-card-text" style="text-align: left; padding: 0 1rem;">
+                        • Difficultés persistantes<br>
+                        • Concepts flous<br>
+                        • Besoin de reprendre<br>
+                        • Atelier de rattrapage
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color: var(--neon-cyan); margin-bottom: 1rem; font-size: 1.4rem;">
+                <i class="fas fa-smile"></i> Questionnaire de satisfaction (optionnel)
+            </h3>
+            <div class="tip-box info">
+                <div class="tip-content" style="font-size: 1.2rem;">
+                    <strong>3 questions rapides en fin d'atelier :</strong><br>
+                    1. Sur une échelle de 1 à 5, as-tu aimé cet atelier ? ⭐⭐⭐⭐⭐<br>
+                    2. Qu'est-ce qui t'a le plus plu ?<br>
+                    3. Aimerais-tu participer à d'autres ateliers Arduino ?
+                </div>
+            </div>
+        </div>
+
+        <!-- Prolongements Possibles -->
+        <div class="section-box">
+            <h2 class="section-title">
+                <i class="fas fa-arrow-right"></i> Prolongements possibles
+            </h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                <div class="tip-box">
+                    <div class="tip-header" style="font-size: 1.2rem;">
+                        <i class="fas fa-hand-pointer"></i> Atelier 2 : Bouton et Interactivité
+                    </div>
+                    <div class="tip-content" style="font-size: 1.1rem;">
+                        Ajouter un bouton-poussoir pour contrôler la LED. Introduction aux entrées digitales et conditions (if/else).
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <div class="tip-header" style="font-size: 1.2rem;">
+                        <i class="fas fa-sun"></i> Atelier 3 : Capteurs
+                    </div>
+                    <div class="tip-content" style="font-size: 1.1rem;">
+                        Utiliser un capteur de luminosité (photorésistance) ou de température (TMP36) pour faire réagir les LEDs à l'environnement.
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <div class="tip-header" style="font-size: 1.2rem;">
+                        <i class="fas fa-music"></i> Atelier 4 : Son et Buzzer
+                    </div>
+                    <div class="tip-content" style="font-size: 1.1rem;">
+                        Créer des mélodies avec un buzzer piézo. Introduction au tone() et création de musiques simples.
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <div class="tip-header" style="font-size: 1.2rem;">
+                        <i class="fas fa-robot"></i> Atelier 5 : Servomoteurs
+                    </div>
+                    <div class="tip-content" style="font-size: 1.1rem;">
+                        Contrôler un servomoteur pour créer des mouvements. Base de la robotique et de la mécatronique.
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <div class="tip-header" style="font-size: 1.2rem;">
+                        <i class="fas fa-tv"></i> Atelier 6 : Écran LCD
+                    </div>
+                    <div class="tip-content" style="font-size: 1.1rem;">
+                        Afficher du texte et des valeurs sur un écran LCD. Créer une station météo, horloge, ou compteur.
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <div class="tip-header">
+                        <i class="fas fa-project-diagram"></i> Projet final : Création libre
+                    </div>
+                    <div class="tip-content" style="font-size: 1.1rem;">
+                        Combiner plusieurs éléments appris pour créer un projet personnel : alarme, jeu, décoration interactive, etc.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ressources -->
+        <div class="section-box">
+            <h2 class="section-title">
+                <i class="fas fa-book"></i> Ressources complémentaires
+            </h2>
+
+            <h3 style="color: var(--neon-cyan); margin-bottom: 1rem; font-size: 1.4rem;">
+                <i class="fas fa-link"></i> Liens utiles
+            </h3>
+            <ul style="color: #B8E0E8; line-height: 2; margin-bottom: 2rem; font-size: 1.2rem;">
+                <li><strong>Arduino.cc</strong> - Site officiel avec tutoriels et documentation</li>
+                <li><strong>Tinkercad Circuits</strong> - Simulateur en ligne gratuit pour tester sans matériel</li>
+                <li><strong>Arduino Project Hub</strong> - Milliers de projets partagés par la communauté</li>
+                <li><strong>Wikidébrouillard</strong> - Expériences scientifiques pour jeunes (section électronique)</li>
+                <li><strong>YouTube</strong> - Chaînes recommandées : "Créationnisme", "Le Labo d'Heliox", "Skywodd"</li>
+            </ul>
+
+            <h3 style="color: var(--neon-cyan); margin-bottom: 1rem; font-size: 1.4rem;">
+                <i class="fas fa-file-pdf"></i> Documents à fournir aux participants
+            </h3>
+            <ul style="color: #B8E0E8; line-height: 2; margin-bottom: 2rem; font-size: 1.2rem;">
+                <li>📄 Schéma de câblage en couleur (format A4)</li>
+                <li>📄 Code commenté du programme Blink</li>
+                <li>📄 Liste des fonctions Arduino de base (pinMode, digitalWrite, delay, etc.)</li>
+                <li>📄 Fiche récapitulative avec ressources en ligne</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-section" role="contentinfo">
+        <p>
+            <strong><i class="fas fa-graduation-cap"></i> Fiche de séance - Atelier Arduino LED</strong>
+        </p>
+        <p>
+            © 2026 MODE 83 - Formation Médiateur Numérique | Draguignan, France
+        </p>
+        <p style="font-size: 0.9rem; margin-top: 1rem; color: #6C8893;">
+            Document pédagogique • Public : 11-15 ans • 
+            <span style="color: var(--arduino-cyan);">
+                Créé avec <i class="fas fa-heart" style="color: var(--neon-cyan);"></i> pour les stagiaires de la formation Médiateur Numérique de MODE 83
+            </span>
+        </p>
+    </footer>
+
+    <!-- Bouton Retour en Haut Premium -->
+<button class="back-to-top-premium" id="backToTopBtn" aria-label="Retour en haut" title="Retour haut de page">
+    <div class="btn-glow-ring"></div>
+    <div class="btn-glow-ring-2"></div>
+    <div class="btn-particles">
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+    </div>
+    <div class="btn-rocket-trail"></div>
+    <i class="fas fa-rocket btn-icon"></i>
+    <div class="btn-progress-ring">
+        <svg width="70" height="70">
+            <circle class="progress-circle" cx="35" cy="35" r="32"></circle>
+        </svg>
+    </div>
+</button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        /**
+         * SCRIPT DE LA NAVBAR RESPONSIVE
+         */
+        const navbar = document.getElementById('mainNavbar');
+        const navbarToggle = document.getElementById('navbarToggle');
+        const navbarMenu = document.getElementById('navbarMenu');
+        const navbarLinks = navbarMenu.querySelectorAll('a');
+
+        // Toggle menu mobile
+        navbarToggle.addEventListener('click', () => {
+            navbarToggle.classList.toggle('active');
+            navbarMenu.classList.toggle('active');
+        });
+
+        // Fermer le menu au clic sur un lien
+        navbarLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navbarToggle.classList.remove('active');
+                navbarMenu.classList.remove('active');
+            });
+        });
+
+        // Effet de scroll sur la navbar
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Fermer le menu mobile au clic en dehors
+        document.addEventListener('click', (e) => {
+            if (!navbar.contains(e.target)) {
+                navbarToggle.classList.remove('active');
+                navbarMenu.classList.remove('active');
+            }
+        });
+
+
+        /**
+         * Amélioration de l'impression
+         */
+        window.addEventListener('beforeprint', () => {
+            document.body.style.background = 'white';
+        });
+
+        window.addEventListener('afterprint', () => {
+            document.body.style.background = 'linear-gradient(135deg, #0A1929 0%, #0D1B2A 100%)';
+        });
+
+        /**
+         * Animation au scroll
+         */
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section-box').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+
+    <!-- Script pour le bouton retour en haut -->
+<script>
+/* ========================================
+   BOUTON RETOUR EN HAUT PREMIUM AVEC SONS
+======================================== */
+
+const backToTopBtn = document.getElementById('backToTopBtn');
+let isScrolling = false;
+
+// Créer le contexte audio pour les sons
+const AudioContext = window.AudioContext || window.webkitAudioContext;
+const audioCtx = new AudioContext();
+
+/**
+ * Génère un son de départ (fusée qui décolle)
+ */
+function playStartSound() {
+    const oscillator = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+    
+    oscillator.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    
+    // Son montant rapide (whoosh)
+    oscillator.type = 'sawtooth';
+    oscillator.frequency.setValueAtTime(200, audioCtx.currentTime);
+    oscillator.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.3);
+    
+    gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+    
+    oscillator.start(audioCtx.currentTime);
+    oscillator.stop(audioCtx.currentTime + 0.3);
+}
+
+/**
+ * Génère un son d'arrivée (succès)
+ */
+function playArrivalSound() {
+    // Premier ton
+    const osc1 = audioCtx.createOscillator();
+    const gain1 = audioCtx.createGain();
+    
+    osc1.connect(gain1);
+    gain1.connect(audioCtx.destination);
+    
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+    
+    gain1.gain.setValueAtTime(0.2, audioCtx.currentTime);
+    gain1.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+    
+    osc1.start(audioCtx.currentTime);
+    osc1.stop(audioCtx.currentTime + 0.4);
+    
+    // Deuxième ton (harmonie)
+    const osc2 = audioCtx.createOscillator();
+    const gain2 = audioCtx.createGain();
+    
+    osc2.connect(gain2);
+    gain2.connect(audioCtx.destination);
+    
+    osc2.type = 'sine';
+    osc2.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+    
+    gain2.gain.setValueAtTime(0.15, audioCtx.currentTime + 0.1);
+    gain2.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+    
+    osc2.start(audioCtx.currentTime + 0.1);
+    osc2.stop(audioCtx.currentTime + 0.5);
+}
+
+/**
+ * Fonction easing pour accélération progressive
+ */
+function easeInOutCubic(t) {
+    return t < 0.5 
+        ? 4 * t * t * t 
+        : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+/**
+ * Scroll animé avec accélération progressive
+ */
+function smoothScrollToTop() {
+    if (isScrolling) return;
+    
+    isScrolling = true;
+    const startPosition = window.pageYOffset;
+    const duration = 2000; // 2 secondes
+    const startTime = performance.now();
+    
+    // Jouer le son de départ
+    playStartSound();
+    
+    // Ajouter classe d'animation
+    backToTopBtn.classList.add('scrolling');
+    
+    function animation(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        
+        // Appliquer l'easing pour l'accélération progressive
+        const easedProgress = easeInOutCubic(progress);
+        
+        // Calculer la position
+        const position = startPosition * (1 - easedProgress);
+        window.scrollTo(0, position);
+        
+        // Mettre à jour l'anneau de progression
+        updateProgressRing(progress);
+        
+        if (progress < 1) {
+            requestAnimationFrame(animation);
+        } else {
+            // Animation terminée
+            isScrolling = false;
+            backToTopBtn.classList.remove('scrolling');
+            
+            // Jouer le son d'arrivée
+            playArrivalSound();
+            
+            // Animation de célébration
+            backToTopBtn.classList.add('celebrate');
+            setTimeout(() => {
+                backToTopBtn.classList.remove('celebrate');
+            }, 600);
+        }
+    }
+    
+    requestAnimationFrame(animation);
+}
+
+/**
+ * Met à jour l'anneau de progression
+ */
+function updateProgressRing(progress) {
+    const circle = document.querySelector('.progress-circle');
+    const circumference = 2 * Math.PI * 32;
+    const offset = circumference * (1 - progress);
+    circle.style.strokeDashoffset = offset;
+}
+
+/**
+ * Afficher/masquer le bouton selon le scroll
+ */
+function toggleButtonVisibility() {
+    if (window.pageYOffset > 400) {
+        backToTopBtn.classList.add('visible');
+    } else {
+        backToTopBtn.classList.remove('visible');
+    }
+}
+
+// Event listeners
+backToTopBtn.addEventListener('click', () => {
+    // Activer le contexte audio au premier clic (requis par les navigateurs)
+    if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+    }
+    smoothScrollToTop();
+});
+
+window.addEventListener('scroll', toggleButtonVisibility);
+
+// Initialiser
+toggleButtonVisibility();
+</script>
+</body>
+</html>
